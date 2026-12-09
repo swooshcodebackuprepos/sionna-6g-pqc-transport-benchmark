@@ -1,4 +1,4 @@
-This readme file was generated on * 2026-12-09 * by * Nigel K. Phillips *
+This readme file was generated on  2026-12-09  by  Nigel K. Phillips 
 
 # GENERAL INFORMATION
 
@@ -115,15 +115,15 @@ ___
 Name: Nigel K. Phillips
 Role: Principal Investigator, Developer, Maintainer, Copyright Owner
 ORCID: 0009-0000-8520-5926
-Institution: New York University / QSECDEF
+Institution: New York University / QSECDEF / The Johns Hopkins University 
 Email: nkp2060@nyu.edu
 
 **Contact**
 Name: Nigel K. Phillips (Secondary / Archival Contact)
 Role: Maintainer
 ORCID: 0009-0000-8520-5926
-Institution: Pursuit / QSECDEF
-Email: nigelphillips@pursuit.org
+Institution: Purdue University / QSECDEF
+Email: phill775@purdue.edu
 
 ___
 
