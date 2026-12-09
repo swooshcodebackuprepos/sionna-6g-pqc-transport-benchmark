@@ -32,7 +32,7 @@ source .venv/bin/activate
 pip install --upgrade pip
 pip install -r requirements.txt
 python sionna_pqc_channel_sim.py
-
+```bash
 ## Simulation Parameters & Verified Reference Output (Seed=42)
 - Modulation & Coding: 16-QAM (4 bits/symbol), 5G NR LDPC (code_rate = 0.5, k = 1024 info bits / 128 bytes per block, n = 2048 coded bits, 20 decoder iterations), AWGN channel, batch_size = 2000.
 - Verified Stdout (Python 3.11, sionna==0.19.1, tensorflow==2.15.1, tf-keras==2.15.0):
@@ -49,7 +49,7 @@ python sionna_pqc_channel_sim.py
 | 4.5 | 0.00000 (1e-6 plot floor) | 0.00000 | 0.00003 |
 | 5.0 | 0.00000 (1e-6 plot floor) | 0.00000 | 0.00003 |
 
-- **Plot Output:** Writes bler_comparison.png to the repository root (using a 1e-6 floor on the logarithmic axis when zero block errors occur in a batch).
+- Plot Output: Writes bler_comparison.png to the repository root (using a 1e-6 floor on the logarithmic axis when zero block errors occur in a batch).
 
 ## Citation
 
