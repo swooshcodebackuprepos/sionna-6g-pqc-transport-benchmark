@@ -1,15 +1,20 @@
 import os
 import time
 import numpy as np
-import tensorflow as tf
-import matplotlib.pyplot as plt
 
-# Enforce deterministic execution
+# Enforce deterministic execution before importing TensorFlow / Sionna
 SEED = 42
 os.environ["PYTHONHASHSEED"] = str(SEED)
+os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
+# Helps avoid Keras 3 incompatibility if tf-keras is installed alongside TF 2.15
+os.environ.setdefault("TF_USE_LEGACY_KERAS", "1")
+
 np.random.seed(SEED)
+
+import tensorflow as tf
 tf.random.set_seed(SEED)
 
+import matplotlib.pyplot as plt
 import sionna
 from sionna.mapping import Constellation, Mapper, Demapper
 from sionna.fec.ldpc.encoding import LDPC5GEncoder
@@ -17,8 +22,13 @@ from sionna.fec.ldpc.decoding import LDPC5GDecoder
 from sionna.channel import AWGN
 from sionna.utils import ebnodb2no
 
-def run_benchmark():
+
+def run_benchmark(output_path: str = "bler_comparison.png") -> None:
     start_time = time.time()
+
+    # Re-seed TF at start of run so repeated invocations in one process are deterministic
+    np.random.seed(SEED)
+    tf.random.set_seed(SEED)
 
     # Link-level parameters (5G/6G 16-QAM, rate-1/2 LDPC)
     num_bits_per_symbol = 4  # 16-QAM
@@ -26,9 +36,9 @@ def run_benchmark():
     k = 1024                 # Information bits per LDPC transport block (128 bytes)
     n = int(k / code_rate)   # Coded bits per block (2048 bits)
 
-    # Handshake payload sizes in bits (from QSECDEF PQC migration benchmarks)
-    # Classical TLS 1.3 (X25519 + ECDSA): ~256 bytes = 2,048 bits -> 2 transport blocks
-    # Hybrid/PQC TLS 1.3 (ML-KEM-768 + ML-DSA-65): ~3,840 bytes = 30,720 bits -> 30 transport blocks
+    # Handshake payload sizes in transport blocks:
+    # Classical TLS 1.3 / ECC (~256 bytes = 2,048 bits) -> 2 blocks
+    # PQC ML-KEM-768 + ML-DSA-65 (~3,840 bytes = 30,720 bits) -> 30 blocks
     ecc_blocks = 2
     pqc_blocks = 30
 
@@ -48,7 +58,7 @@ def run_benchmark():
 
     print(f"Running NVIDIA Sionna v{sionna.__version__} PQC vs. ECC 6G Link Benchmark (Seed={SEED})...")
     for ebno_db in ebno_dbs:
-        no = ebnodb2no(ebno_db, num_bits_per_symbol=num_bits_per_symbol, coderate=code_rate)
+        no = ebnodb2no(float(ebno_db), num_bits_per_symbol=num_bits_per_symbol, coderate=code_rate)
         bits = tf.cast(tf.random.uniform([batch_size, k], 0, 2, dtype=tf.int32), tf.float32)
         c = encoder(bits)
         x = mapper(c)
@@ -69,8 +79,10 @@ def run_benchmark():
         ecc_handshake_fail_rates.append(ecc_fail)
         pqc_handshake_fail_rates.append(pqc_fail)
 
-        print(f"Eb/N0 = {ebno_db:4.1f} dB | Single-Block BLER = {bler:.5f} | "
-              f"ECC Handshake Fail (2 blks) = {ecc_fail:.5f} | PQC Handshake Fail (30 blks) = {pqc_fail:.5f}")
+        print(
+            f"Eb/N0 = {ebno_db:4.1f} dB | Single-Block BLER = {bler:.5f} | "
+            f"ECC Handshake Fail (2 blks) = {ecc_fail:.5f} | PQC Handshake Fail (30 blks) = {pqc_fail:.5f}"
+        )
 
     elapsed = time.time() - start_time
     print(f"\nBenchmark completed deterministically in {elapsed:.2f}s.")
@@ -79,15 +91,23 @@ def run_benchmark():
     plt.figure(figsize=(8, 5))
     plt.semilogy(ebno_dbs, block_error_rates, "o--", label="Single 5G/6G LDPC Block (128 B)")
     plt.semilogy(ebno_dbs, ecc_handshake_fail_rates, "s-", label="Classical ECC Handshake (256 B / 2 blocks)")
-    plt.semilogy(ebno_dbs, pqc_handshake_fail_rates, "^-", linewidth=2, label="PQC ML-KEM-768 + ML-DSA-65 (3,840 B / 30 blocks)")
+    plt.semilogy(
+        ebno_dbs,
+        pqc_handshake_fail_rates,
+        "^-",
+        linewidth=2,
+        label="PQC ML-KEM-768 + ML-DSA-65 (3,840 B / 30 blocks)",
+    )
     plt.title("6G Link-Level Handshake Failure Rate: Classical ECC vs. Post-Quantum Cryptography")
     plt.xlabel("Eb/N0 (dB)")
     plt.ylabel("Handshake Failure / Retransmission Probability")
     plt.grid(True, which="both", linestyle=":", alpha=0.7)
     plt.legend()
     plt.tight_layout()
-    plt.savefig("bler_comparison.png", dpi=300)
-    print("Saved bler_comparison.png")
+    plt.savefig(output_path, dpi=300)
+    plt.close()
+    print(f"Saved {output_path}")
+
 
 if __name__ == "__main__":
     run_benchmark()
