@@ -61,8 +61,8 @@ python sionna_pqc_channel_sim.py
       orcid        = {0009-0000-8520-5926},
       url          = {(https://github.com/swooshcodebackuprepos/sionna-6g-pqc-transport-benchmark)}
     }
-# note 
-    - **Cross-Architecture Reproducibility Note:** Minor Monte Carlo RNG variance 
+### note 
+    - Cross-Architecture Reproducibility Note:** Minor Monte Carlo RNG variance 
     (~12.8x–13.7x handshake failure overhead at 4.0 dB Eb/N0 across 2,000 blocks/point) 
     occurs between `arm64` (Apple Silicon + `tf-keras==2.15.0`) and `x86_64` TensorFlow CPU builds, 
     while preserving the ~13x physical-layer transport penalty.\n\n## Citation
