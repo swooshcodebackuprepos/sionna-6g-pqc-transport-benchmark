@@ -3,7 +3,9 @@ This readme file was generated on  2026-12-09  by  Nigel K. Phillips
 # GENERAL INFORMATION
 
 **Project name:** 6G Link-Level Post-Quantum Cryptography (PQC) Transport Benchmark
+
 **Version:** v1.0.0
+
 **Short description:** Deterministic physical-layer simulation tool built with NVIDIA Sionna for evaluating 5G/6G LDPC transport-block segmentation and handshake failure probability of Post-Quantum Cryptography versus classical Elliptic Curve Cryptography.
 
 ___
@@ -11,7 +13,9 @@ ___
 # PROJECT OVERVIEW
 
 **Full description:** Reproducible link-level physical-layer benchmark built with NVIDIA Sionna (v0.19.1), TensorFlow (2.15.1), and tf-keras (2.15.0) that quantifies transport-block segmentation overhead and handshake failure probability for Post-Quantum Cryptography (ML-KEM-768 + ML-DSA-65, 3,840 bytes / 30 transport blocks) compared to classical Elliptic Curve Cryptography (ECC, 256 bytes / 2 transport blocks) across Eb/N0 regimes (1.0 dB to 5.0 dB) over noisy 5G/6G LDPC-coded AWGN channels (Seed=42, 16-QAM, rate-1/2 5G NR LDPC).
+
 **Date of creation:** 2026-12-07 - 2026-12-09
+
 **Project Organization:**
 - sionna_pqc_channel_sim.py — Standalone deterministic simulation source code computing single-block BLER and multi-block handshake failure rates across Eb/N0 (1.0 dB to 5.0 dB) and exporting bler_comparison.png.
 - requirements.txt — Pinned Python package dependencies (sionna==0.19.1, tensorflow==2.15.1, tf-keras==2.15.0, numpy==1.26.4, matplotlib==3.8.4).
@@ -130,7 +134,9 @@ ___
 # ACKNOWLEDGEMENTS
 
 **Funding:** Developed independently with compute/program resources through the NVIDIA 6G Developer Program (no external grant number).
+
 **Publications using our software:** Deposited in NYU UltraViolet (Deposit ID: R_9rq29BZvWyVvh43).
+
 **Project is available:**
 - GitHub: https://github.com/swooshcodebackuprepos/sionna-6g-pqc-transport-benchmark
 - Institutional Repository: NYU UltraViolet (https://archive.nyu.edu)
