@@ -60,6 +60,7 @@ ___
 - PYTHONHASHSEED=42 and TF_USE_LEGACY_KERAS=1 (both set automatically inside sionna_pqc_channel_sim.py prior to importing TensorFlow and Sionna).
 
 - **Known issues:**
+- **macOS Conda / Anaconda `libLLVM.dylib` (`Dr.Jit` / `Mitsuba`):** Importing `sionna` initializes `sionna.rt` (`mitsuba`/`drjit`), which requires `libLLVM.dylib`. `sionna_pqc_channel_sim.py` now auto-detects `libLLVM.dylib` on macOS; if running inside a minimal Conda environment without Xcode Command Line Tools (`xcode-select --install`), install `llvmdev` (`conda install -c conda-forge llvmdev`) or set `export DRJIT_LIBLLVM_PATH=$CONDA_PREFIX/lib/libLLVM.dylib`.
 - Running on Python 3.12+ or with numpy>=2.0 causes dependency/wheel incompatibility with tensorflow==2.15.1 and sionna==0.19.1.
 - Installing tensorflow==2.15.1 without tf-keras==2.15.0 raises ModuleNotFoundError: No module named 'tensorflow.keras' on modern platforms (including Apple Silicon arm64). Always install via requirements.txt inside a dedicated virtual environment.
 
@@ -139,7 +140,7 @@ ___
 
 - **Project is available:**
 - GitHub: https://github.com/swooshcodebackuprepos/sionna-6g-pqc-transport-benchmark
-- Institutional Repository: NYU UltraViolet (https://archive.nyu.edu)
+- Institutional Repository: NYU UltraViolet (https://ultraviolet.library.nyu.edu)
 - **Related relationships:**
 - Related NYU UltraViolet Software Deposit: Quantum Portfolio Optimization – Binary Quadratic Model Implementation on D-Wave Leap Hybrid Sampler (DOI: 10.58153/1jp34-1m732).
 - Ancillary research framework: QSECDEF post-quantum transport and DNS/DNSSEC fragmentation benchmarks.

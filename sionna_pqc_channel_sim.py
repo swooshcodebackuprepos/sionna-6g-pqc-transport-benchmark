@@ -1,4 +1,23 @@
 import os
+import sys
+import glob
+
+# Auto-detect libLLVM.dylib on macOS (fixes Dr.Jit/Mitsuba import in Anaconda/Conda envs)
+if sys.platform == "darwin" and "DRJIT_LIBLLVM_PATH" not in os.environ:
+    candidate_patterns = [
+        "/Library/Developer/CommandLineTools/usr/lib/libLLVM.dylib",
+        "/Applications/Xcode.app/Contents/Developer/usr/lib/libLLVM.dylib",
+        os.path.join(sys.prefix, "lib", "libLLVM*.dylib"),
+        "/opt/homebrew/opt/llvm/lib/libLLVM.dylib",
+        "/usr/local/opt/llvm/lib/libLLVM.dylib",
+    ]
+    for pattern in candidate_patterns:
+        matches = glob.glob(pattern)
+        if matches:
+            os.environ["DRJIT_LIBLLVM_PATH"] = matches[0]
+            break
+
+import os
 import time
 import numpy as np
 
