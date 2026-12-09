@@ -119,14 +119,14 @@ ___
 - **Name:** Nigel K. Phillips
 - **Role:** Principal Investigator, Developer, Maintainer, Copyright Owner
 - **ORCID:** 0009-0000-8520-5926
-- **Institution:** New York University / QSECDEF / The Johns Hopkins University /
+- **Institution:** New York University / QSECDEF / The Johns Hopkins University 
 - **Email:** nkp2060@nyu.edu
 
 ### Contact
 - **Name:** Nigel K. Phillips (Secondary / Archival Contact)
 - **Role:** Maintainer
 - **ORCID:** 0009-0000-8520-5926
-- **Institution:** Purdue University / QSECDEF /
+- **Institution:** Purdue University / QSECDEF 
 - **Email:** phill775@purdue.edu
 
 ___
